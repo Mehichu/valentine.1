@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- ✅ REQUIRED FOR PHONES -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Valentine 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #fff0f5);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .card {
+      background: white;
+      width: 100%;
+      max-width: 420px; /* ✅ phone-friendly */
+      padding: 28px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+    }
+
+    h2 {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: #777;
+      margin-bottom: 14px;
+    }
+
+    img {
+      width: 100%;
+      max-width: 260px;
+      border-radius: 16px;
+      margin: 16px auto;
+      display: block;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-weight: bold;
+    }
+
+    button:active {
+      transform: scale(0.92);
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff4d6d, #ff85a1);
+      color: white;
+      font-size: 20px;
+      padding: 16px 36px;
+      box-shadow: 0 10px 25px rgba(255,77,109,0.5);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.06);
+    }
+
+    #noBtn {
+      background: linear-gradient(135deg, #f1f1f1, #dcdcdc);
+      font-size: 16px;
+      padding: 14px 30px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    #noBtn:hover {
+      transform: scale(0.95);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* 📱 EXTRA SMALL PHONES */
+    @media (max-width: 360px) {
+      h2 {
+        font-size: 22px;
+      }
+
+      #yesBtn {
+        font-size: 18px;
+        padding: 14px 32px;
+      }
+
+      #noBtn {
+        font-size: 14px;
+        padding: 12px 26px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- MAIN CARD -->
+<div class="card" id="mainCard">
+  <h2>Will you be my Valentine? 💘</h2>
+  <div class="hint">Tap a button 👇</div>
+
+  <img id="reactionImage"
+       src="C:\Users\User\OneDrive\Pictures\Camera Roll\WhatsApp Image 2026-02-03 at 10.43.37 AM.jpeg"
+       alt="Reaction Image">
+
+  <div class="buttons">
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 😢</button>
+  </div>
+</div>
+
+<!-- SUCCESS CARD -->
+<div class="card hidden" id="successCard">
+  <img src="C:\Users\User\OneDrive\Pictures\Camera Roll\darl project.jpeg">
+  <h2>CONGRATULATIONS 🎉💖</h2>
+  <p style="font-size:17px;">
+    Guess we’re officially us now 😌❤️
+  </p>
+</div>
+
+<script>
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const mainCard = document.getElementById("mainCard");
+  const successCard = document.getElementById("successCard");
+
+  let yesSize = 20;
+  let noSize = 16;
+  let clicks = 0;
+
+  const noTexts = [
+    "NO 😢",
+    "wait 😭",
+    "pls 🥺",
+    "don’t 😞",
+    "this hurts 💔",
+    "okay stop 😭"
+  ];
+
+  noBtn.addEventListener("click", () => {
+    clicks++;
+
+    yesSize += 14;
+    yesBtn.style.fontSize = yesSize + "px";
+    yesBtn.style.padding = (16 + yesSize / 1.7) + "px";
+
+    if (noSize > 10) {
+      noSize -= 2;
+      noBtn.style.fontSize = noSize + "px";
+    }
+
+    noBtn.textContent = noTexts[Math.min(clicks, noTexts.length - 1)];
+
+    if (clicks > 6) {
+      noBtn.style.display = "none";
+    }
+  });
+
+  yesBtn.addEventListener("click", () => {
+    mainCard.classList.add("hidden");
+    successCard.classList.remove("hidden");
+  });
+</script>
+
+</body>
+</html>
